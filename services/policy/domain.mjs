@@ -3,12 +3,13 @@ export async function operation({ flag, percent, subjects, overrides = {} }, coh
   if (!overrides || typeof overrides !== 'object' || Array.isArray(overrides) ||
       Object.values(overrides).some(value => typeof value !== 'boolean')) throw new TypeError('Invalid overrides')
   const { buckets } = await cohorts({ flag, subjects })
-  const threshold = Math.round(percent * 100)
+  const threshold = percent < 0.005 ? 0 : Math.round(Number(percent + 'e2'))
   const enabled = []
   const disabled = []
   for (const subject of Object.keys(buckets).sort()) {
     const active = Object.hasOwn(overrides, subject) ? overrides[subject] : buckets[subject] < threshold
     ;(active ? enabled : disabled).push(subject)
   }
-  return { threshold, enabled, disabled, buckets }
+  const overridden = Object.keys(buckets).filter(id => Object.hasOwn(overrides, id)).sort()
+  return { overridden, threshold, enabled, disabled, buckets }
 }

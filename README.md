@@ -77,3 +77,7 @@ The response includes these fields.
 ## Scope
 
 This is a local portfolio project using synthetic data. The APIs are intended for loopback and the private Compose network. A public deployment would need authentication, rate limits, and production observability.
+
+## Report details
+
+The overridden list shows which evaluated subjects used explicit policy overrides. Percentages round to the nearest basis point, with ties rounded up.

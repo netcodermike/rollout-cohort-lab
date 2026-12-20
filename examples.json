@@ -52,6 +52,44 @@
         ],
         "disabled": []
       }
+    ],
+    [
+      "Round half a basis point and report applied overrides",
+      {
+        "flag": "new-search",
+        "percent": 1.005,
+        "subjects": [
+          "ana",
+          "bo"
+        ],
+        "overrides": {
+          "ana": true,
+          "absent": false
+        }
+      },
+      200,
+      {
+        "threshold": 101,
+        "overridden": [
+          "ana"
+        ]
+      }
+    ],
+    [
+      "Reject excessive percentage",
+      {
+        "flag": "new-search",
+        "percent": 101,
+        "subjects": [
+          "ana",
+          "bo"
+        ],
+        "overrides": {
+          "bo": true
+        }
+      },
+      400,
+      {}
     ]
   ]
 }
